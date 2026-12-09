@@ -5,6 +5,7 @@ Backend for a gym management system (members, plans, subscriptions, freezing, at
 **Demo:** <https://youtu.be/oqaWRQ7Nmgc?si=OLygq1yflRhzVApv>
 
 - The frontend shown in the demo is an AI-assisted UI used only to demonstrate the API. The backend in this repository is my own implementation.
+- Note: The demo video covers the core modules prior to the recent staff attendance, payroll, and expense additions.
 
 ## Features
 
@@ -15,6 +16,8 @@ Backend for a gym management system (members, plans, subscriptions, freezing, at
 - **Attendance:** Check active subscription, deduct sessions for limited plans only, prevent duplicates on the same day, near-expiry alerts, and cancel attendance with session refund.
 - **Reports:** Attendance report with an optional period (total visits and distinct members across the entire period) and financial report (paid, refunded, net).
 - **Employees:** Add, disable, and enable, with revoking tokens of a disabled employee.
+- **Staff Attendance & Payroll:** Employee check-in and check-out, manual attendance edits, salary advances, monthly payroll calculation with bonuses, deductions, and net overrides, locked `Paid` snapshots, and automatic expense logging.
+- **Expenses:** Track general gym expenses and automatically record salary payouts as expenses for accurate net financial reporting.
 
 ## Technologies Used
 
@@ -73,6 +76,7 @@ Gym_System          ← Controllers, Middleware, Program.cs (the API)
 | Subscriptions | `POST AddSubscription` · `PUT CancelSubscription` · `PUT FreezeSubscription` · `GET GetRevenue` (Admin) |
 | Attendance | `POST /api/Attendance/CheckIn/{memberId}` · `GET GetReport` |
 | Users | `POST /api/Users/Employee` · `PUT ActivateEmployee` (Admin) |
+| Expenses & Payroll | `GET /api/Expenses` · `POST /api/Expenses` · `GET /api/Staff/Payroll` · `POST /api/Staff/Payroll/{userId}/Pay` (Admin) |
 
 Full details in Swagger.
 
