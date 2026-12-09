@@ -7,6 +7,7 @@ using Gym_Core.Services;
 using Gym_Core.Settings;
 using Gym_Infrastructure.Data;
 using Gym_Infrastructure.Repositories;
+using Gym_Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -75,6 +76,8 @@ builder.Services.AddScoped<IAppUserService, AppUserService>();
 builder.Services.AddScoped<IMembershipPlanService, MembershipPlanService>();
 builder.Services.AddScoped<ISubscriptionService, SubscriptionService>();
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
+builder.Services.AddScoped<IStaffPayrollService, StaffPayrollService>();
+builder.Services.AddScoped<IExpenseService, ExpenseService>();
 
 builder.Services.AddCors(options =>
 {

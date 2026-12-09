@@ -16,6 +16,7 @@ namespace Gym_Core.Models
         public string Phone { get; set; } = String.Empty;
         public bool IsActive { get; set; } = true;
 
+        public StaffProfile? StaffProfile { get; set; }
         public ICollection<Subscription> Subscriptions { get; set; } = new List<Subscription>();
         public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 

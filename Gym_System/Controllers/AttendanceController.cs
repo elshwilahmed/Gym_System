@@ -8,7 +8,7 @@ namespace Gym_System.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Receptionist")]
+    //[Authorize(Roles = "Admin,Receptionist")]
     public class AttendanceController : ControllerBase
     {
         private readonly IAttendanceService attendanceService;
@@ -44,6 +44,12 @@ namespace Gym_System.Controllers
         {
             return Ok(APIResponse<ReportResponseDTO>
                 .Success(await attendanceService.GetReportAsync(query, page)));
+        }
+
+        [HttpGet]
+        public Task seep()
+        {
+            throw new Exception();
         }
     }
 }
